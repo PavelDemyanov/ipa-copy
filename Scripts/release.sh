@@ -19,6 +19,8 @@ xcodebuild -quiet -project IPACopy.xcodeproj -scheme IPACopy -configuration Rele
 APP="$OUT/IPA Copy.app"
 ditto "build/rel/Build/Products/Release/IPA Copy.app" "$APP"
 codesign --verify --deep --strict "$APP"
+# В раздаче не должно быть путей к домашней папке сборщика
+if grep -rqaF "$HOME" "$APP"; then echo "В программе остались пути к $HOME" >&2; exit 1; fi
 
 notarize() {
   local LOG; LOG="$(xcrun notarytool submit "$1" --keychain-profile "$NOTARY_PROFILE" --wait 2>&1)"

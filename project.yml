@@ -36,6 +36,12 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ENABLE_HARDENED_RUNTIME: YES
         COMBINE_HIDPI_IMAGES: YES
+      configs:
+        Release:
+          # Убирает из готовой программы отладочные записи с путями к папкам того, кто её собирал
+          DEPLOYMENT_POSTPROCESSING: YES
+          STRIP_INSTALLED_PRODUCT: YES
+          STRIP_STYLE: all
     postBuildScripts:
       - name: Встроить ipatool
         script: '"$SRCROOT/Scripts/embed-ipatool.sh"'
