@@ -1,0 +1,12 @@
+.DS_Store
+build/
+Vendor/
+xcuserdata/
+*.xcuserstate
+*.ipa
+*.imazingapp
+.env*
+*.p8
+*.p12
+*.mobileprovision
+IPACopy.xcodeproj/

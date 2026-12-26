@@ -1,0 +1,48 @@
+name: IPACopy
+options:
+  bundleIdPrefix: io.github.paveldemyanov
+  deploymentTarget: { macOS: "14.0" }
+  # Язык для тех, у кого система не на русском и не на английском
+  developmentLanguage: en
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    SWIFT_EMIT_LOC_STRINGS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    DEAD_CODE_STRIPPING: YES
+    # По умолчанию — локальная подпись: собрать можно без учётной записи разработчика.
+    # Подпись для раздачи ставит Scripts/release.sh.
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+targets:
+  IPACopy:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+      - path: Resources
+        excludes: ["*.entitlements"]
+    settings:
+      base:
+        PRODUCT_NAME: IPA Copy
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.paveldemyanov.ipacopy
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: IPA Copy
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        INFOPLIST_KEY_NSHumanReadableCopyright: "MIT License"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_HARDENED_RUNTIME: YES
+        COMBINE_HIDPI_IMAGES: YES
+    postBuildScripts:
+      - name: Встроить ipatool
+        script: '"$SRCROOT/Scripts/embed-ipatool.sh"'
+        inputFiles: ["$(SRCROOT)/Vendor/ipatool", "$(SRCROOT)/Resources/ipatool.entitlements"]
+        outputFiles: ["$(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/Helpers/ipatool"]
+schemes:
+  IPACopy:
+    build: { targets: { IPACopy: all } }
+    run: { config: Debug }
+    archive: { config: Release }
